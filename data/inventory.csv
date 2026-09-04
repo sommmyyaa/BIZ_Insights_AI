@@ -1,0 +1,9 @@
+product_id,product_name,category,unit_price,stock_quantity,reorder_level,warehouse_location
+P001,Widget A,Electronics,25.0,500,75,East-WH
+P002,Widget B,Electronics,40.0,300,45,West-WH
+P003,Gadget C,Home,15.0,800,120,North-WH
+P004,Gadget D,Home,22.5,450,67,East-WH
+P005,Tool E,Hardware,60.0,150,22,East-WH
+P006,Tool F,Hardware,35.0,220,33,West-WH
+P007,Accessory G,Electronics,12.0,900,135,North-WH
+P008,Accessory H,Home,18.0,600,90,North-WH
