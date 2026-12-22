@@ -1,5 +1,6 @@
 
 import pandas as pd
+from tools.sql_tools import con
 
 from config.ml_config import (
     DATA_PATH,
@@ -157,47 +158,48 @@ def calculate_mae(actual, predicted):
 
     return sum(errors) / len(errors)
 
-def evaluate_baseline(daily_sales, test_size=0.2):
-    """Evaluate a 7-observation moving-average baseline chronologically."""
 
-    if len(daily_sales) < 10:
+def evaluate_baseline(daily_sales, test_size=0.2):
+    """Evaluate moving-average baseline on the same split as Random Forest."""
+
+    if len(daily_sales) < 20:
         raise ValueError("Not enough observations for evaluation.")
 
     if not 0 < test_size < 1:
         raise ValueError("test_size must be between 0 and 1.")
 
-    # Extract sales values and dates in chronological order
-    values = daily_sales["units_sold"].to_list()
-    dates = daily_sales["date"].to_list()
+    data = daily_sales.sort_values("date").copy()
 
-    # Split data: earlier observations for history, later for testing
-    split_index = int(len(values) * (1 - test_size))
+    # Match the Random Forest dataset by removing the first 7 rows.
+    for lag in range(1, 8):
+        data[f"lag_{lag}"] = data["units_sold"].shift(lag)
 
-    actual = values[split_index:]
-    test_dates = dates[split_index:]
+    data = data.dropna().reset_index(drop=True)
+
+    split_index = int(len(data) * (1 - test_size))
+
+    actual = data["units_sold"].iloc[split_index:].to_list()
+    test_dates = data["date"].iloc[split_index:].to_list()
 
     predictions = []
 
-    # Predict each test observation using the previous 7 recorded values
-    for i in range(split_index, len(values)):
-        recent_values = values[max(0, i - 7):i]
+    # Use the previous 7 actual observations.
+    original_values = daily_sales.sort_values("date")["units_sold"].to_list()
 
-        prediction = sum(recent_values) / len(recent_values)
-        predictions.append(prediction)
+    for i in range(7 + split_index, len(original_values)):
+        recent_values = original_values[i - 7:i]
+        predictions.append(sum(recent_values) / 7)
 
-    # Calculate Mean Absolute Error (MAE) manually
-    absolute_errors = [
-        abs(a - p)
-        for a, p in zip(actual, predictions)
-    ]
+    mae = sum(
+        abs(a - p) for a, p in zip(actual, predictions)
+    ) / len(actual)
 
-    mae = sum(absolute_errors) / len(absolute_errors)
-
-    # Create a results table
     results = pd.DataFrame({
         "date": test_dates,
         "actual_units": actual,
-        "predicted_units": [round(p, 2) for p in predictions],
+        "predicted_units": [
+            round(p, 2) for p in predictions
+        ],
     })
 
     return mae, results
@@ -328,3 +330,55 @@ def forecast_random_forest(daily_sales, horizon=7):
     })
 
     return forecast
+def load_sales_from_database():
+    """Load sales data from the registered DuckDB sales table."""
+
+    try:
+        df = con.execute(
+            "SELECT * FROM sales"
+        ).df()
+
+    except Exception as e:
+        raise ValueError(
+            f"Unable to load sales data from DuckDB: {e}"
+        )
+
+    if df.empty:
+        raise ValueError("Sales table is empty.")
+
+    required_columns = [
+        DATE_COLUMN,
+        TARGET_COLUMN,
+        *GROUP_COLUMNS,
+    ]
+
+    missing_columns = [
+        column
+        for column in required_columns
+        if column not in df.columns
+    ]
+
+    if missing_columns:
+        raise ValueError(
+            f"Missing required columns: {missing_columns}"
+        )
+
+    df[DATE_COLUMN] = pd.to_datetime(
+        df[DATE_COLUMN],
+        errors="coerce",
+    )
+
+    df[TARGET_COLUMN] = pd.to_numeric(
+        df[TARGET_COLUMN],
+        errors="coerce",
+    )
+
+    df = df.dropna(
+        subset=[DATE_COLUMN, TARGET_COLUMN]
+    ).copy()
+
+    df = df.sort_values(
+        DATE_COLUMN
+    ).reset_index(drop=True)
+
+    return df

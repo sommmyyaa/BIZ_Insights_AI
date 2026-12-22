@@ -1,0 +1,12 @@
+{
+  "question_count": 31,
+  "successful_runs": 31,
+  "exact_matches": 12,
+  "execution_accuracy_percent": 38.71,
+  "automated_numeric_faithfulness_screen_percent": 70.97,
+  "mean_latency_seconds": 9.5138,
+  "median_latency_seconds": 4.0814,
+  "latency_std_seconds": 16.7981,
+  "latency_definition": "End-to-end run_sql_agent time, including SQL-generation and answer-synthesis LLM calls.",
+  "caution": "Automated NF is only a screening estimate. Manually review every answer and flagged token before reporting. EX uses result-set equality against the reference SQL."
+}

@@ -1,0 +1,3 @@
+Order_Number,Purchase_Date,Buyer_ID,Region,SKU_Code,Qty,Order_Status,Total_Amount
+O1001,2025-01-01,C101,North,P001,5,Completed,2500
+O1002,2025-01-02,C102,South,P002,3,Pending,3000

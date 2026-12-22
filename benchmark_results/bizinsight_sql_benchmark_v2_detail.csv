@@ -1,0 +1,292 @@
+case_id,domain,difficulty,question,status,exact_match,exact_match_values,numeric_faithful_auto,latency_seconds,generated_sql,reference_sql,answer,generated_result,reference_result,numeric_tokens_flagged,error
+F01,sales,easy,What is the total number of units sold in the Southeast region?,success,0,1,1,7.1992,SELECT SUM(units_sold) AS total_units_sold FROM sales WHERE region = 'Southeast';,SELECT SUM(units_sold) AS total_units FROM sales WHERE region = 'Southeast',"The total number of units sold in the Southeast region is **75,534**.","[{""total_units_sold"":75534.0}]","[{""total_units"":75534.0}]",,
+F02,sales,easy,What is the total revenue recorded in 2018?,success,1,1,0,3.2634,"SELECT SUM(revenue) AS total_revenue
+FROM sales
+WHERE EXTRACT(year FROM date) = 2018;",SELECT SUM(revenue) AS total_revenue FROM sales WHERE CAST(date AS VARCHAR) LIKE '2018%',"The total revenue recorded in 2018 is **7,218,125**.","[{""total_revenue"":7218125.1200030325}]","[{""total_revenue"":7218125.1200030325}]",2018,
+F03,sales,easy,What is the total revenue of the Health Beauty category?,success,1,1,1,3.1435,SELECT SUM(revenue) AS total_revenue FROM sales WHERE category = 'Health Beauty';,SELECT SUM(revenue) AS total_revenue FROM sales WHERE category = 'Health Beauty',"The total revenue for the **Health Beauty** category is **1,229,557.5**.","[{""total_revenue"":1229557.4999999856}]","[{""total_revenue"":1229557.4999999856}]",,
+F04,sales,easy,How many sales records have more than one unit sold?,success,0,1,1,4.075,SELECT COUNT(*) AS count FROM sales WHERE units_sold > 1;,SELECT COUNT(*) AS row_count FROM sales WHERE units_sold > 1,"There are **9,832** sales records where more than one unit was sold.","[{""count"":9832}]","[{""row_count"":9832}]",,
+F05,sales,easy,What is the average unit price of the Watches Gifts category in the sales table?,success,1,1,1,2.583,"SELECT AVG(unit_price) AS average_unit_price
+FROM sales
+WHERE category = 'Watches Gifts';",SELECT AVG(unit_price) AS average_unit_price FROM sales WHERE category = 'Watches Gifts',The average unit price for the **Watches Gifts** category is **$208.54**.,"[{""average_unit_price"":208.5354070779}]","[{""average_unit_price"":208.5354070779}]",,
+F06,sales,easy,How many sales records are from the North region?,success,0,1,1,3.0585,SELECT COUNT(*) FROM sales WHERE region = 'North';,SELECT COUNT(*) AS row_count FROM sales WHERE region = 'North',"There are **1,850** sales records from the North region.","[{""count_star()"":1850}]","[{""row_count"":1850}]",,
+F07,orders,easy,How many orders have the status Completed?,success,0,1,1,5.3124,SELECT COUNT(*) AS completed_orders FROM orders WHERE status = 'Completed';,SELECT COUNT(*) AS order_count FROM orders WHERE status = 'Completed',"There are **99,915** orders with the status **Completed**.","[{""completed_orders"":99915}]","[{""order_count"":99915}]",,
+F08,orders,easy,What is the total order value of Completed orders?,success,0,1,0,3.3195,"SELECT SUM(order_value) AS total_completed_order_value
+FROM orders
+WHERE status = 'Completed';",SELECT SUM(order_value) AS total_order_value FROM orders WHERE status = 'Completed',"The total value of orders with status **“Completed”** is **13,181,030**.","[{""total_completed_order_value"":13181027.1300114896}]","[{""total_order_value"":13181027.1300114896}]","13,181,030",
+F09,orders,easy,What is the total order value of Cancelled orders?,success,0,1,1,3.4504,"SELECT SUM(order_value) AS total_cancelled_order_value
+FROM orders
+WHERE status = 'Cancelled';",SELECT SUM(order_value) AS total_order_value FROM orders WHERE status = 'Cancelled',"The total order value of Cancelled orders is **92,183.1**.","[{""total_cancelled_order_value"":92183.1}]","[{""total_order_value"":92183.1}]",,
+F10,orders,easy,How many Pending orders are from the Southeast region?,success,0,1,1,2.6304,SELECT COUNT(*) FROM orders WHERE status = 'Pending' AND region = 'Southeast';,SELECT COUNT(*) AS order_count FROM orders WHERE status = 'Pending' AND region = 'Southeast',"There are **1,139** pending orders from the Southeast region.","[{""count_star()"":1139}]","[{""order_count"":1139}]",,
+F11,orders,easy,How many orders have a quantity greater than one?,success,0,1,1,3.8665,SELECT COUNT(*) AS orders_count FROM orders WHERE quantity > 1;,SELECT COUNT(*) AS order_count FROM orders WHERE quantity > 1,"There are **7,062** orders with a quantity greater than one.","[{""orders_count"":7062}]","[{""order_count"":7062}]",,
+F12,inventory,easy,How many products are at or below their reorder level?,success,0,1,1,4.2909,"SELECT COUNT(*) AS products_at_or_below_reorder_level
+FROM inventory
+WHERE stock_quantity <= reorder_level;",SELECT COUNT(*) AS product_count FROM inventory WHERE stock_quantity <= reorder_level,"There are **9,369** products at or below their reorder level.","[{""products_at_or_below_reorder_level"":9369}]","[{""product_count"":9369}]",,
+F13,inventory,easy,How many products in the Southeast-WH warehouse are at or below their reorder level?,success,1,1,1,2.9607,"SELECT COUNT(*) AS product_count
+FROM inventory
+WHERE warehouse_location = 'Southeast-WH'
+  AND stock_quantity <= reorder_level;",SELECT COUNT(*) AS product_count FROM inventory WHERE warehouse_location = 'Southeast-WH' AND stock_quantity <= reorder_level,"There are **7,667** products in the Southeast‑WH warehouse that are at or below their reorder level.","[{""product_count"":7667}]","[{""product_count"":7667}]",,
+F14,inventory,easy,What is the average unit price of products in the Toys category in inventory?,success,1,1,1,3.8789,"SELECT AVG(unit_price) AS average_unit_price
+FROM inventory
+WHERE category = 'Toys';",SELECT AVG(unit_price) AS average_unit_price FROM inventory WHERE category = 'Toys',The average unit price for products in the **Toys** category is **$133.15**.,"[{""average_unit_price"":133.1509077913}]","[{""average_unit_price"":133.1509077913}]",,
+F15,inventory,easy,Which product has the highest unit price in inventory? Show its product id and price.,success,1,1,0,5.0095,"SELECT product_id, unit_price
+FROM inventory
+ORDER BY unit_price DESC
+LIMIT 1;","SELECT product_id, unit_price FROM inventory ORDER BY unit_price DESC, product_id LIMIT 1","The product with the highest unit price is:
+
+- **Product ID:** P09391  
+- **Unit Price:** 6735.0","[{""product_id"":""P09391"",""unit_price"":6735.0}]","[{""product_id"":""P09391"",""unit_price"":6735.0}]",9391,
+G01,sales,medium,Show total units sold for each month of 2018.,success,0,0,0,4.7155,"SELECT DATE_TRUNC('month', ""date"") AS month, SUM(units_sold) AS total_units_sold
+FROM sales
+WHERE EXTRACT(year FROM ""date"") = 2018
+GROUP BY month
+ORDER BY month;","SELECT SUBSTR(CAST(date AS VARCHAR),1,7) AS month, SUM(units_sold) AS total_units FROM sales WHERE CAST(date AS VARCHAR) LIKE '2018%' GROUP BY SUBSTR(CAST(date AS VARCHAR),1,7) ORDER BY month","**Total units sold per month in 2018**
+
+| Month (2018) | Total Units Sold |
+|--------------|-----------------|
+| January      | 8,037 |
+| February     | 7,518 |
+| March        | 8,017 |
+| April        | 7,827 |
+| May          | 7,810 |
+| June         | 7,010 |
+| July         | 6,963 |
+| August       | 7,142 |","[{""month"":""2018-01-01T00:00:00.000"",""total_units_sold"":8037.0},{""month"":""2018-02-01T00:00:00.000"",""total_units_sold"":7518.0},{""month"":""2018-03-01T00:00:00.000"",""total_units_sold"":8017.0},{""month"":""2018-04-01T00:00:00.000"",""total_units_sold"":7827.0},{""month"":""2018-05-01T00:00:00.000"",""total_units_sold"":7810.0},{""month"":""2018-06-01T00:00:00.000"",""total_units_sold"":7010.0},{""month"":""2018-07-01T00:00:00.000"",""total_units_sold"":6963.0},{""month"":""2018-08-01T00:00:00.000"",""total_units_sold"":7142.0}]","[{""month"":""2018-01"",""total_units"":8037.0},{""month"":""2018-02"",""total_units"":7518.0},{""month"":""2018-03"",""total_units"":8017.0},{""month"":""2018-04"",""total_units"":7827.0},{""month"":""2018-05"",""total_units"":7810.0},{""month"":""2018-06"",""total_units"":7010.0},{""month"":""2018-07"",""total_units"":6963.0},{""month"":""2018-08"",""total_units"":7142.0}]",2018;2018,
+G02,sales,medium,Show total revenue for each year.,success,0,0,1,4.5341,"SELECT EXTRACT(year FROM date) AS year, SUM(revenue) AS total_revenue
+FROM sales
+GROUP BY year
+ORDER BY year;","SELECT SUBSTR(CAST(date AS VARCHAR),1,4) AS year, SUM(revenue) AS total_revenue FROM sales GROUP BY SUBSTR(CAST(date AS VARCHAR),1,4) ORDER BY year","**Total Revenue by Year**
+
+| Year | Total Revenue |
+|------|---------------|
+| 2017 | $5,962,902 |
+| 2018 | $7,218,125 |","[{""year"":2017,""total_revenue"":5962902.0100018708},{""year"":2018,""total_revenue"":7218125.1200030325}]","[{""year"":""2017"",""total_revenue"":5962902.0100018708},{""year"":""2018"",""total_revenue"":7218125.1200030325}]",,
+G03,orders,medium,How many orders were placed in each month of 2017?,success,0,0,0,4.0535,"SELECT DATE_TRUNC('month', order_date) AS month, COUNT(*) AS order_count
+FROM orders
+WHERE EXTRACT(year FROM order_date) = 2017
+GROUP BY month
+ORDER BY month;","SELECT SUBSTR(CAST(order_date AS VARCHAR),1,7) AS month, COUNT(*) AS order_count FROM orders WHERE CAST(order_date AS VARCHAR) LIKE '2017%' GROUP BY SUBSTR(CAST(order_date AS VARCHAR),1,7) ORDER BY month","**Orders placed in each month of 2017**
+
+| Month (YYYY-MM) | Orders |
+|-----------------|--------|
+| 2017‑01 | 824 |
+| 2017‑02 | 1,793 |
+| 2017‑03 | 2,731 |
+| 2017‑04 | 2,466 |
+| 2017‑05 | 3,803 |
+| 2017‑06 | 3,330 |
+| 2017‑07 | 4,134 |
+| 2017‑08 | 4,464 |
+| 2017‑09 | 4,392 |
+| 2017‑10 | 4,772 |
+| 2017‑11 | 7,782 |
+| 2017‑12 | 5,823 |","[{""month"":""2017-01-01T00:00:00.000"",""order_count"":824},{""month"":""2017-02-01T00:00:00.000"",""order_count"":1793},{""month"":""2017-03-01T00:00:00.000"",""order_count"":2731},{""month"":""2017-04-01T00:00:00.000"",""order_count"":2466},{""month"":""2017-05-01T00:00:00.000"",""order_count"":3803},{""month"":""2017-06-01T00:00:00.000"",""order_count"":3330},{""month"":""2017-07-01T00:00:00.000"",""order_count"":4134},{""month"":""2017-08-01T00:00:00.000"",""order_count"":4464},{""month"":""2017-09-01T00:00:00.000"",""order_count"":4392},{""month"":""2017-10-01T00:00:00.000"",""order_count"":4772},{""month"":""2017-11-01T00:00:00.000"",""order_count"":7782},{""month"":""2017-12-01T00:00:00.000"",""order_count"":5823}]","[{""month"":""2017-01"",""order_count"":824},{""month"":""2017-02"",""order_count"":1793},{""month"":""2017-03"",""order_count"":2731},{""month"":""2017-04"",""order_count"":2466},{""month"":""2017-05"",""order_count"":3803},{""month"":""2017-06"",""order_count"":3330},{""month"":""2017-07"",""order_count"":4134},{""month"":""2017-08"",""order_count"":4464},{""month"":""2017-09"",""order_count"":4392},{""month"":""2017-10"",""order_count"":4772},{""month"":""2017-11"",""order_count"":7782},{""month"":""2017-12"",""order_count"":5823}]",2017;2017;01;2017;02;2017;03;2017;04;2017;05;2017;06;2017;07;2017;08;2017;09;2017;10;2017;11;2017;12,
+G04,orders,medium,What is the average order value in each region?,success,0,1,1,3.6219,"SELECT region, AVG(order_value) AS avg_order_value FROM orders GROUP BY region;","SELECT region, AVG(order_value) AS average_order_value FROM orders GROUP BY region ORDER BY region","**Average Order Value by Region**
+
+- **North:** $175.90  
+- **South:** $134.44  
+- **Southeast:** $126.21  
+- **Northeast:** $160.50  
+- **Central‑West:** $145.41  
+
+*(Values are rounded to two decimal places.)*","[{""region"":""North"",""avg_order_value"":175.8994297782},{""region"":""South"",""avg_order_value"":134.4351413171},{""region"":""Southeast"",""avg_order_value"":126.2105293238},{""region"":""Northeast"",""avg_order_value"":160.4962917014},{""region"":""Central-West"",""avg_order_value"":145.4114087102}]","[{""region"":""Central-West"",""average_order_value"":145.4114087102},{""region"":""North"",""average_order_value"":175.8994297782},{""region"":""Northeast"",""average_order_value"":160.4962917014},{""region"":""South"",""average_order_value"":134.4351413171},{""region"":""Southeast"",""average_order_value"":126.2105293238}]",,
+G05,orders,medium,Which five customers have the highest total order value?,success,1,1,0,3.2766,"SELECT customer_id, SUM(order_value) AS total_order_value
+FROM orders
+GROUP BY customer_id
+ORDER BY total_order_value DESC
+LIMIT 5;","SELECT customer_id, SUM(order_value) AS total_order_value FROM orders GROUP BY customer_id ORDER BY total_order_value DESC, customer_id LIMIT 5","The top five customers by total order value are:
+
+1. **C03827** – $13,440  
+2. **C81963** – $7,388  
+3. **C44448** – $7,160  
+4. **C82809** – $6,735  
+5. **C26206** – $6,729","[{""customer_id"":""C03827"",""total_order_value"":13440.0},{""customer_id"":""C81963"",""total_order_value"":7388.0},{""customer_id"":""C44448"",""total_order_value"":7160.0},{""customer_id"":""C82809"",""total_order_value"":6735.0},{""customer_id"":""C26206"",""total_order_value"":6729.0}]","[{""customer_id"":""C03827"",""total_order_value"":13440.0},{""customer_id"":""C81963"",""total_order_value"":7388.0},{""customer_id"":""C44448"",""total_order_value"":7160.0},{""customer_id"":""C82809"",""total_order_value"":6735.0},{""customer_id"":""C26206"",""total_order_value"":6729.0}]",1;3827;2;1963;3;4448;4;2809;5;6206,
+G06,sales,medium,Which three categories have the most distinct products sold?,success,0,1,0,4.5566,"SELECT category, COUNT(DISTINCT product_id) AS distinct_products
+FROM sales
+GROUP BY category
+ORDER BY distinct_products DESC
+LIMIT 3;","SELECT category, COUNT(DISTINCT product_id) AS product_count FROM sales GROUP BY category ORDER BY product_count DESC, category LIMIT 3","The three categories with the highest number of distinct products sold are:
+
+1. **Bed Bath Table** – 2,987 distinct products  
+2. **Sports Leisure** – 2,812 distinct products  
+3. **Furniture Decor** – 2,559 distinct products","[{""category"":""Bed Bath Table"",""distinct_products"":2987},{""category"":""Sports Leisure"",""distinct_products"":2812},{""category"":""Furniture Decor"",""distinct_products"":2559}]","[{""category"":""Bed Bath Table"",""product_count"":2987},{""category"":""Sports Leisure"",""product_count"":2812},{""category"":""Furniture Decor"",""product_count"":2559}]",1;2;3,
+G07,sales,medium,What is the average unit price in each region of the sales table?,success,0,1,1,4.3801,"SELECT region, AVG(unit_price) AS avg_unit_price
+FROM sales
+GROUP BY region;","SELECT region, AVG(unit_price) AS average_unit_price FROM sales GROUP BY region ORDER BY region","**Average Unit Price by Region**
+
+| Region        | Average Unit Price |
+|---------------|--------------------|
+| South         | 124.56 |
+| Northeast     | 151.28 |
+| Central‑West  | 135.56 |
+| Southeast     | 118.65 |
+| North         | 168.00 |
+
+*(Values are rounded to two decimal places.)*","[{""region"":""South"",""avg_unit_price"":124.5572212301},{""region"":""Northeast"",""avg_unit_price"":151.27913291},{""region"":""Central-West"",""avg_unit_price"":135.5560607106},{""region"":""Southeast"",""avg_unit_price"":118.6462003588},{""region"":""North"",""avg_unit_price"":168.0046432432}]","[{""region"":""Central-West"",""average_unit_price"":135.5560607106},{""region"":""North"",""average_unit_price"":168.0046432432},{""region"":""Northeast"",""average_unit_price"":151.27913291},{""region"":""South"",""average_unit_price"":124.5572212301},{""region"":""Southeast"",""average_unit_price"":118.6462003588}]",,
+G08,orders,medium,Show the number of orders for each combination of region and status.,success,1,1,1,3.5119,"SELECT region, status, COUNT(*) AS order_count
+FROM orders
+GROUP BY region, status;","SELECT region, status, COUNT(*) AS order_count FROM orders GROUP BY region, status ORDER BY region, status","**Number of orders by region and status**
+
+| Region        | Status    | Order Count |
+|---------------|-----------|-------------|
+| South         | Completed | 14,245 |
+| Southeast     | Completed | 68,668 |
+| South         | Pending   | 184 |
+| Southeast     | Cancelled | 358 |
+| Northeast     | Completed | 9,300 |
+| North         | Cancelled | 4 |
+| Northeast     | Pending   | 261 |
+| Central‑West  | Cancelled | 16 |
+| Central‑West  | Completed | 5,850 |
+| North         | Pending   | 38 |
+| North         | Completed | 1,852 |
+| Central‑West  | Pending   | 104 |
+| Northeast     | Cancelled | 31 |
+| Southeast     | Pending   | 1,139 |
+| South         | Cancelled | 42 |","[{""region"":""South"",""status"":""Completed"",""order_count"":14245},{""region"":""Southeast"",""status"":""Completed"",""order_count"":68668},{""region"":""South"",""status"":""Pending"",""order_count"":184},{""region"":""Southeast"",""status"":""Cancelled"",""order_count"":358},{""region"":""Northeast"",""status"":""Completed"",""order_count"":9300},{""region"":""North"",""status"":""Cancelled"",""order_count"":4},{""region"":""Northeast"",""status"":""Pending"",""order_count"":261},{""region"":""Central-West"",""status"":""Cancelled"",""order_count"":16},{""region"":""Central-West"",""status"":""Completed"",""order_count"":5850},{""region"":""North"",""status"":""Pending"",""order_count"":38},{""region"":""North"",""status"":""Completed"",""order_count"":1852},{""region"":""Central-West"",""status"":""Pending"",""order_count"":104},{""region"":""Northeast"",""status"":""Cancelled"",""order_count"":31},{""region"":""Southeast"",""status"":""Pending"",""order_count"":1139},{""region"":""South"",""status"":""Cancelled"",""order_count"":42}]","[{""region"":""Central-West"",""status"":""Cancelled"",""order_count"":16},{""region"":""Central-West"",""status"":""Completed"",""order_count"":5850},{""region"":""Central-West"",""status"":""Pending"",""order_count"":104},{""region"":""North"",""status"":""Cancelled"",""order_count"":4},{""region"":""North"",""status"":""Completed"",""order_count"":1852},{""region"":""North"",""status"":""Pending"",""order_count"":38},{""region"":""Northeast"",""status"":""Cancelled"",""order_count"":31},{""region"":""Northeast"",""status"":""Completed"",""order_count"":9300},{""region"":""Northeast"",""status"":""Pending"",""order_count"":261},{""region"":""South"",""status"":""Cancelled"",""order_count"":42},{""region"":""South"",""status"":""Completed"",""order_count"":14245},{""region"":""South"",""status"":""Pending"",""order_count"":184},{""region"":""Southeast"",""status"":""Cancelled"",""order_count"":358},{""region"":""Southeast"",""status"":""Completed"",""order_count"":68668},{""region"":""Southeast"",""status"":""Pending"",""order_count"":1139}]",,
+G09,sales,medium,"Which categories have total revenue above 1,000,000?",success,0,0,0,4.3792,"SELECT category
+FROM sales
+GROUP BY category
+HAVING SUM(revenue) > 1000000;","SELECT category, SUM(revenue) AS total_revenue FROM sales GROUP BY category HAVING SUM(revenue) > 1000000 ORDER BY total_revenue DESC, category","The categories with total revenue exceeding 1,000,000 are:
+
+- Bed Bath Table  
+- Watches Gifts  
+- Health Beauty","[{""category"":""Bed Bath Table""},{""category"":""Watches Gifts""},{""category"":""Health Beauty""}]","[{""category"":""Health Beauty"",""total_revenue"":1229557.4999999856},{""category"":""Watches Gifts"",""total_revenue"":1163465.9100000018},{""category"":""Bed Bath Table"",""total_revenue"":1022955.7700000565}]","1,000,000",
+G10,inventory,medium,How many products at or below reorder level are there in each warehouse location?,success,1,1,1,4.7111,"SELECT warehouse_location, COUNT(*) AS product_count
+FROM inventory
+WHERE stock_quantity <= reorder_level
+GROUP BY warehouse_location;","SELECT warehouse_location, COUNT(*) AS product_count FROM inventory WHERE stock_quantity <= reorder_level GROUP BY warehouse_location ORDER BY warehouse_location","**Products at or below reorder level per warehouse**
+
+| Warehouse Location | Products at or below reorder level |
+|--------------------|------------------------------------|
+| Southeast-WH       | 7,667 |
+| Northeast-WH       | 82 |
+| Central-West-WH    | 193 |
+| South-WH           | 1,420 |
+| North-WH           | 7 |
+
+These counts come directly from the query results.","[{""warehouse_location"":""Southeast-WH"",""product_count"":7667},{""warehouse_location"":""Northeast-WH"",""product_count"":82},{""warehouse_location"":""Central-West-WH"",""product_count"":193},{""warehouse_location"":""South-WH"",""product_count"":1420},{""warehouse_location"":""North-WH"",""product_count"":7}]","[{""warehouse_location"":""Central-West-WH"",""product_count"":193},{""warehouse_location"":""North-WH"",""product_count"":7},{""warehouse_location"":""Northeast-WH"",""product_count"":82},{""warehouse_location"":""South-WH"",""product_count"":1420},{""warehouse_location"":""Southeast-WH"",""product_count"":7667}]",,
+G11,sales,medium,Which five products have the highest total revenue?,success,0,0,0,5.3849,"SELECT product_id, product_name, SUM(revenue) AS total_revenue
+FROM sales
+GROUP BY product_id, product_name
+ORDER BY total_revenue DESC
+LIMIT 5;","SELECT product_id, SUM(revenue) AS total_revenue FROM sales GROUP BY product_id ORDER BY total_revenue DESC, product_id LIMIT 5","**Top 5 products by total revenue**
+
+| Rank | Product ID | Product Name                     | Total Revenue |
+|------|------------|----------------------------------|---------------|
+| 1    | P23973     | Health Beauty #23973             | $63,560.00 |
+| 2    | P14000     | Health Beauty #14000             | $53,652.30 |
+| 3    | P27476     | Computers #27476                 | $45,949.35 |
+| 4    | P26907     | Computers Accessories #26907     | $45,620.56 |
+| 5    | P19652     | Bed Bath Table #19652            | $42,049.66 |","[{""product_id"":""P23973"",""product_name"":""Health Beauty #23973"",""total_revenue"":63560.0},{""product_id"":""P14000"",""product_name"":""Health Beauty #14000"",""total_revenue"":53652.3},{""product_id"":""P27476"",""product_name"":""Computers #27476"",""total_revenue"":45949.35},{""product_id"":""P26907"",""product_name"":""Computers Accessories #26907"",""total_revenue"":45620.56},{""product_id"":""P19652"",""product_name"":""Bed Bath Table #19652"",""total_revenue"":42049.6600000001}]","[{""product_id"":""P23973"",""total_revenue"":63560.0},{""product_id"":""P14000"",""total_revenue"":53652.3},{""product_id"":""P27476"",""total_revenue"":45949.35},{""product_id"":""P26907"",""total_revenue"":45620.56},{""product_id"":""P19652"",""total_revenue"":42049.6600000001}]",5;1;3973;23973;2;4000;14000;3;7476;27476;4;6907;26907;5;9652;19652,
+G12,sales,medium,"Which date had the highest total revenue, and what was the revenue?",success,0,1,0,8.5579,"SELECT CAST(date AS DATE) AS sale_date, SUM(revenue) AS total_revenue
+FROM sales
+GROUP BY sale_date
+ORDER BY total_revenue DESC
+LIMIT 1;","SELECT CAST(date AS DATE) AS sales_date, SUM(revenue) AS total_revenue FROM sales GROUP BY CAST(date AS DATE) ORDER BY total_revenue DESC, sales_date LIMIT 1","The highest total revenue occurred on **2017‑11‑24**, with revenue of **$149,916.58**.","[{""sale_date"":""2017-11-24T00:00:00.000"",""total_revenue"":149916.5799999994}]","[{""sales_date"":""2017-11-24T00:00:00.000"",""total_revenue"":149916.5799999994}]",2017;11;24,
+G13,inventory,medium,What is the total stock quantity in each category? Show the top five categories.,success,0,1,0,3.5255,"SELECT category, SUM(stock_quantity) AS total_stock_quantity
+FROM inventory
+GROUP BY category
+ORDER BY total_stock_quantity DESC
+LIMIT 5;","SELECT category, SUM(stock_quantity) AS total_stock FROM inventory GROUP BY category ORDER BY total_stock DESC, category LIMIT 5","**Top 5 categories by total stock quantity**
+
+| Rank | Category          | Total Stock Quantity |
+|------|-------------------|----------------------|
+| 1    | Bed Bath Table    | 7,021 |
+| 2    | Sports Leisure    | 6,546 |
+| 3    | Furniture Decor   | 6,145 |
+| 4    | Health Beauty     | 5,844 |
+| 5    | Housewares        | 5,355 |
+
+These are the five categories with the highest summed stock quantities in the inventory.","[{""category"":""Bed Bath Table"",""total_stock_quantity"":7021.0},{""category"":""Sports Leisure"",""total_stock_quantity"":6546.0},{""category"":""Furniture Decor"",""total_stock_quantity"":6145.0},{""category"":""Health Beauty"",""total_stock_quantity"":5844.0},{""category"":""Housewares"",""total_stock_quantity"":5355.0}]","[{""category"":""Bed Bath Table"",""total_stock"":7021.0},{""category"":""Sports Leisure"",""total_stock"":6546.0},{""category"":""Furniture Decor"",""total_stock"":6145.0},{""category"":""Health Beauty"",""total_stock"":5844.0},{""category"":""Housewares"",""total_stock"":5355.0}]",5;1;2;3;4;5,
+G14,orders,medium,Which regions have more than 5000 orders?,success,0,0,0,3.6972,"SELECT region
+FROM orders
+GROUP BY region
+HAVING COUNT(*) > 5000;","SELECT region, COUNT(*) AS order_count FROM orders GROUP BY region HAVING COUNT(*) > 5000 ORDER BY order_count DESC, region","The regions with more than 5,000 orders are:
+
+- Northeast  
+- Central‑West  
+- Southeast  
+- South","[{""region"":""Northeast""},{""region"":""Central-West""},{""region"":""Southeast""},{""region"":""South""}]","[{""region"":""Southeast"",""order_count"":70165},{""region"":""South"",""order_count"":14471},{""region"":""Northeast"",""order_count"":9592},{""region"":""Central-West"",""order_count"":5970}]","5,000",
+J01,orders,hard,Which five inventory categories have the highest total ordered quantity from Completed orders?,success,0,1,0,3.6187,"SELECT i.category,
+       SUM(o.quantity) AS total_ordered_quantity
+FROM orders AS o
+JOIN inventory AS i
+  ON o.product_id = i.product_id
+WHERE o.status = 'Completed'
+GROUP BY i.category
+ORDER BY total_ordered_quantity DESC
+LIMIT 5;","SELECT i.category, SUM(o.quantity) AS total_quantity FROM orders o JOIN inventory i ON o.product_id = i.product_id WHERE o.status = 'Completed' GROUP BY i.category ORDER BY total_quantity DESC, i.category LIMIT 5","The top five inventory categories by total ordered quantity from Completed orders are:
+
+1. **Bed Bath Table** – 10,945  
+2. **Health Beauty** – 9,422  
+3. **Sports Leisure** – 8,414  
+4. **Furniture Decor** – 8,095  
+5. **Computers Accessories** – 7,632","[{""category"":""Bed Bath Table"",""total_ordered_quantity"":10945.0},{""category"":""Health Beauty"",""total_ordered_quantity"":9422.0},{""category"":""Sports Leisure"",""total_ordered_quantity"":8414.0},{""category"":""Furniture Decor"",""total_ordered_quantity"":8095.0},{""category"":""Computers Accessories"",""total_ordered_quantity"":7632.0}]","[{""category"":""Bed Bath Table"",""total_quantity"":10945.0},{""category"":""Health Beauty"",""total_quantity"":9422.0},{""category"":""Sports Leisure"",""total_quantity"":8414.0},{""category"":""Furniture Decor"",""total_quantity"":8095.0},{""category"":""Computers Accessories"",""total_quantity"":7632.0}]",1;2;3;4;5,
+J02,orders,hard,What is the total order value by inventory category? Show the top five.,success,1,1,0,4.0199,"SELECT i.category, SUM(o.order_value) AS total_order_value
+FROM orders o
+JOIN inventory i USING (product_id)
+GROUP BY i.category
+ORDER BY total_order_value DESC
+LIMIT 5;","SELECT i.category, SUM(o.order_value) AS total_order_value FROM orders o JOIN inventory i ON o.product_id = i.product_id GROUP BY i.category ORDER BY total_order_value DESC, i.category LIMIT 5","**Top 5 inventory categories by total order value**
+
+| Rank | Category                | Total Order Value |
+|------|------------------------|-------------------|
+| 1    | Health Beauty          | $1,253,993.86 |
+| 2    | Watches Gifts          | $1,201,645.44 |
+| 3    | Bed Bath Table         | $1,036,509.69 |
+| 4    | Sports Leisure         | $984,715.33 |
+| 5    | Computers Accessories  | $910,555.00 |
+
+These figures represent the summed order values for each category, ordered from highest to lowest.","[{""category"":""Health Beauty"",""total_order_value"":1253993.8599999812},{""category"":""Watches Gifts"",""total_order_value"":1201645.4399999972},{""category"":""Bed Bath Table"",""total_order_value"":1036509.690000062},{""category"":""Sports Leisure"",""total_order_value"":984715.3300000355},{""category"":""Computers Accessories"",""total_order_value"":910555.0000000265}]","[{""category"":""Health Beauty"",""total_order_value"":1253993.8599999812},{""category"":""Watches Gifts"",""total_order_value"":1201645.4399999972},{""category"":""Bed Bath Table"",""total_order_value"":1036509.690000062},{""category"":""Sports Leisure"",""total_order_value"":984715.3300000355},{""category"":""Computers Accessories"",""total_order_value"":910555.0000000265}]",5;1;2;3;4;5,
+J03,orders,hard,How many distinct ordered products are at or below their reorder level?,success,0,1,1,4.5015,"SELECT COUNT(DISTINCT o.product_id) AS distinct_ordered_products_below_reorder
+FROM orders o
+JOIN inventory i ON o.product_id = i.product_id
+WHERE i.stock_quantity <= i.reorder_level;",SELECT COUNT(DISTINCT i.product_id) AS product_count FROM inventory i JOIN orders o ON o.product_id = i.product_id WHERE i.stock_quantity <= i.reorder_level,"There are **9,369** distinct ordered products that are at or below their reorder level.","[{""distinct_ordered_products_below_reorder"":9369}]","[{""product_count"":9369}]",,
+J04,orders,hard,How many orders are for products in the Health Beauty inventory category?,success,0,1,1,2.7555,SELECT COUNT(*) FROM orders o JOIN inventory i ON o.product_id = i.product_id WHERE i.category = 'Health Beauty';,SELECT COUNT(*) AS order_count FROM orders o JOIN inventory i ON o.product_id = i.product_id WHERE i.category = 'Health Beauty',"There are **8,976** orders for products in the **Health Beauty** inventory category.","[{""count_star()"":8976}]","[{""order_count"":8976}]",,
+J05,inventory,hard,What is the current stock quantity of the product with the highest total units sold?,success,0,0,1,4.9915,"SELECT i.stock_quantity
+FROM inventory i
+JOIN (
+    SELECT product_id, SUM(units_sold) AS total_units
+    FROM sales
+    GROUP BY product_id
+) s ON i.product_id = s.product_id
+ORDER BY s.total_units DESC
+LIMIT 1;","SELECT i.product_id, i.stock_quantity FROM inventory i JOIN (SELECT product_id FROM sales GROUP BY product_id ORDER BY SUM(units_sold) DESC, product_id LIMIT 1) t ON i.product_id = t.product_id",The current stock quantity of the product with the highest total units sold is **68**.,"[{""stock_quantity"":68}]","[{""product_id"":""P22010"",""stock_quantity"":68}]",,
+J06,inventory,hard,How many inventory products never appear in the sales table?,success,0,1,1,2.6218,"SELECT COUNT(*) AS never_sold_products
+FROM inventory i
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM sales s
+    WHERE s.product_id = i.product_id
+);",SELECT COUNT(*) AS unsold_products FROM inventory WHERE product_id NOT IN (SELECT DISTINCT product_id FROM sales),There are **706** inventory products that never appear in the sales table.,"[{""never_sold_products"":706}]","[{""unsold_products"":706}]",,
+J07,orders,hard,Which warehouse location has the highest total ordered quantity?,success,0,0,1,5.5136,"SELECT i.warehouse_location
+FROM orders o
+JOIN inventory i USING (product_id)
+GROUP BY i.warehouse_location
+ORDER BY SUM(o.quantity) DESC
+LIMIT 1;","SELECT i.warehouse_location, SUM(o.quantity) AS total_quantity FROM orders o JOIN inventory i ON o.product_id = i.product_id GROUP BY i.warehouse_location ORDER BY total_quantity DESC, i.warehouse_location LIMIT 1",The warehouse location with the highest total ordered quantity is **Southeast‑WH**.,"[{""warehouse_location"":""Southeast-WH""}]","[{""warehouse_location"":""Southeast-WH"",""total_quantity"":93902.0}]",,
+J08,orders,hard,How many customers placed orders in more than one region?,success,0,1,1,5.8877,SELECT COUNT(*) FROM (SELECT customer_id FROM orders GROUP BY customer_id HAVING COUNT(DISTINCT region) > 1) AS sub;,SELECT COUNT(*) AS customer_count FROM (SELECT customer_id FROM orders GROUP BY customer_id HAVING COUNT(DISTINCT region) > 1) t,22 customers placed orders in more than one region.,"[{""count_star()"":22}]","[{""customer_count"":22}]",,
+R01,orders,hard,What percentage of orders are Cancelled?,success,0,1,1,6.4606,SELECT 100.0 * SUM(CASE WHEN status = 'Cancelled' THEN 1 ELSE 0 END) / COUNT(*) AS cancelled_percentage FROM orders;,SELECT 100.0 * SUM(CASE WHEN status = 'Cancelled' THEN 1 ELSE 0 END) / COUNT(*) AS cancelled_percent FROM orders,Approximately **0.44 %** of the orders are Cancelled.,"[{""cancelled_percentage"":0.441758414}]","[{""cancelled_percent"":0.441758414}]",,
+R02,orders,hard,What percentage of orders are Pending?,success,0,1,1,4.4792,SELECT 100.0 * SUM(CASE WHEN status = 'Pending' THEN 1 ELSE 0 END) / COUNT(*) AS pending_percentage FROM orders;,SELECT 100.0 * SUM(CASE WHEN status = 'Pending' THEN 1 ELSE 0 END) / COUNT(*) AS pending_percent FROM orders,Approximately **1.69 %** of the orders are in the “Pending” status.,"[{""pending_percentage"":1.690631979}]","[{""pending_percent"":1.690631979}]",,
+R03,sales,hard,What is the average revenue per unit sold across all sales?,success,0,1,1,5.3829,"SELECT SUM(revenue) / NULLIF(SUM(units_sold), 0) AS avg_revenue_per_unit FROM sales;",SELECT SUM(revenue) / SUM(units_sold) AS revenue_per_unit FROM sales,The average revenue per unit sold across all sales is **approximately 119.96** (value: 119.958383).,"[{""avg_revenue_per_unit"":119.9583830543}]","[{""revenue_per_unit"":119.9583830543}]",,
+R04,sales,hard,What percentage of total revenue comes from the Southeast region?,success,0,1,1,5.3238,"SELECT (SUM(CASE WHEN region = 'Southeast' THEN revenue ELSE 0 END) / NULLIF(SUM(revenue), 0)) * 100 AS southeast_revenue_pct FROM sales;",SELECT 100.0 * SUM(CASE WHEN region = 'Southeast' THEN revenue ELSE 0 END) / SUM(revenue) AS southeast_revenue_percent FROM sales,Approximately **65.42 %** of total revenue comes from the Southeast region.,"[{""southeast_revenue_pct"":65.4198753629}]","[{""southeast_revenue_percent"":65.4198753629}]",,
+R05,sales,hard,What is the average number of units sold per sales record?,success,0,1,1,5.396,SELECT AVG(units_sold) AS avg_units_sold FROM sales;,SELECT AVG(units_sold) AS average_units FROM sales,The average number of units sold per sales record is **1.151239**.,"[{""avg_units_sold"":1.1512389334}]","[{""average_units"":1.1512389334}]",,
+R06,inventory,hard,What percentage of inventory products are at or below their reorder level?,success,0,1,1,5.6296,"SELECT 
+    (SUM(CASE WHEN stock_quantity <= reorder_level THEN 1 ELSE 0 END)::DOUBLE / COUNT(*) * 100) AS percentage_below_reorder
+FROM inventory;",SELECT 100.0 * SUM(CASE WHEN stock_quantity <= reorder_level THEN 1 ELSE 0 END) / COUNT(*) AS below_reorder_percent FROM inventory,Approximately **28.58 %** of inventory products are at or below their reorder level.,"[{""percentage_below_reorder"":28.5753499863}]","[{""below_reorder_percent"":28.5753499863}]",,
+R07,orders,hard,"For each region, what percentage of orders are Cancelled?",success,0,1,1,6.0608,"SELECT
+    region,
+    (SUM(CASE WHEN status = 'Cancelled' THEN 1 ELSE 0 END)::DOUBLE / COUNT(*)) * 100 AS cancelled_percentage
+FROM orders
+GROUP BY region;","SELECT region, 100.0 * SUM(CASE WHEN status = 'Cancelled' THEN 1 ELSE 0 END) / COUNT(*) AS cancelled_percent FROM orders GROUP BY region ORDER BY region","**Cancelled order percentages by region**
+
+| Region        | Cancelled Orders (%) |
+|---------------|----------------------|
+| Southeast     | 0.51 % |
+| South         | 0.29 % |
+| Northeast     | 0.32 % |
+| Central‑West  | 0.27 % |
+| North         | 0.21 % |
+
+These values are taken directly from the query results.","[{""region"":""Southeast"",""cancelled_percentage"":0.5102258961},{""region"":""South"",""cancelled_percentage"":0.2902356437},{""region"":""Northeast"",""cancelled_percentage"":0.3231859883},{""region"":""Central-West"",""cancelled_percentage"":0.2680067002},{""region"":""North"",""cancelled_percentage"":0.2111932418}]","[{""region"":""Central-West"",""cancelled_percent"":0.2680067002},{""region"":""North"",""cancelled_percent"":0.2111932418},{""region"":""Northeast"",""cancelled_percent"":0.3231859883},{""region"":""South"",""cancelled_percent"":0.2902356437},{""region"":""Southeast"",""cancelled_percent"":0.5102258961}]",,
+R08,sales,hard,Which category has the highest revenue in each region?,error,0,0,0,15.9994,,"SELECT region, category, total_revenue FROM (SELECT region, category, SUM(revenue) AS total_revenue, RANK() OVER (PARTITION BY region ORDER BY SUM(revenue) DESC) AS rnk FROM sales GROUP BY region, category) t WHERE rnk = 1 ORDER BY region, category",,,,,APIConnectionError('Connection error.')

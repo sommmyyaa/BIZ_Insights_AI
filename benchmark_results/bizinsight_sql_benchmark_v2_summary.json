@@ -1,0 +1,30 @@
+{
+  "question_count": 45,
+  "successful_runs": 44,
+  "exact_matches_strict": 10,
+  "execution_accuracy_percent_strict": 22.22,
+  "exact_matches_values_only": 36,
+  "execution_accuracy_percent_values_only": 80.0,
+  "automated_numeric_faithfulness_screen_percent": 66.67,
+  "mean_latency_seconds": 4.6576,
+  "median_latency_seconds": 4.3792,
+  "p95_latency_seconds": 7.0515,
+  "latency_std_seconds": 2.1364,
+  "ex_strict_by_difficulty": {
+    "easy": 40.0,
+    "hard": 6.25,
+    "medium": 21.43
+  },
+  "ex_values_by_difficulty": {
+    "easy": 100.0,
+    "hard": 81.25,
+    "medium": 57.14
+  },
+  "ex_strict_by_domain": {
+    "inventory": 44.44,
+    "orders": 15.79,
+    "sales": 17.65
+  },
+  "latency_definition": "End-to-end run_sql_agent time, including SQL-generation and answer-synthesis LLM calls.",
+  "caution": "Automated NF is only a screening estimate. Manually review every answer and flagged token before reporting. Strict EX requires identical column names; values-only EX ignores aliases. Report which one the paper uses."
+}

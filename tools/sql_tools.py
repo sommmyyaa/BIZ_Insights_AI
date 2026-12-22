@@ -9,6 +9,11 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATABASE_PATH = PROJECT_ROOT / "database" / "business_data.duckdb"
 
 # Connect to DuckDB
+DATABASE_PATH.parent.mkdir(
+    parents=True,
+    exist_ok=True
+)
+
 con = duckdb.connect(str(DATABASE_PATH))
 
 
